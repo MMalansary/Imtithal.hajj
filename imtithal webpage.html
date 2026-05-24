@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Imtithal of Hajj</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0a0a0f;
+    --panel: #111118;
+    --border: rgba(201,168,76,0.25);
+    --text: #e8e0d0;
+    --muted: rgba(232,224,208,0.45);
+    --error: #e05a5a;
+    --success: #5ae0a0;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+font-family: ‘Tajawal’, sans-serif;
+background: var(–dark);
+min-height: 100vh;
+min-height: 100dvh;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+position: relative;
+}
+
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+radial-gradient(ellipse 60% 50% at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+radial-gradient(ellipse 40% 60% at 80% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+pointer-events: none;
+z-index: 0;
+}
+
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+background-size: 60px 60px;
+pointer-events: none;
+z-index: 0;
+}
+
+.card {
+background: var(–panel);
+border: 1px solid var(–border);
+border-radius: 28px;
+padding: 44px 36px 40px;
+width: min(400px, 92vw);
+position: relative;
+z-index: 1;
+box-shadow:
+0 0 0 1px rgba(201,168,76,0.1),
+0 40px 80px rgba(0,0,0,0.7),
+inset 0 1px 0 rgba(201,168,76,0.15);
+animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px) scale(0.97); }
+to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card::before, .card::after {
+content: ‘’;
+position: absolute;
+width: 22px; height: 22px;
+border-color: var(–gold);
+border-style: solid;
+}
+.card::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-radius: 0 28px 0 0; }
+.card::after  { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-radius: 0 0 0 28px; }
+
+/* Icon */
+.icon-wrap {
+width: 68px; height: 68px;
+margin: 0 auto 22px;
+display: flex; align-items: center; justify-content: center;
+background: rgba(201,168,76,0.08);
+border: 1px solid var(–border);
+border-radius: 50%;
+position: relative;
+}
+.icon-wrap svg { width: 30px; height: 30px; color: var(–gold); }
+.icon-wrap::after {
+content: ‘’;
+position: absolute; inset: -5px;
+border-radius: 50%;
+border: 1px solid rgba(201,168,76,0.12);
+}
+
+/* Title */
+h1 {
+text-align: center;
+font-family: ‘Montserrat’, sans-serif;
+color: var(–gold-light);
+font-size: 19px;
+font-weight: 700;
+letter-spacing: 1px;
+margin-bottom: 4px;
+}
+
+.subtitle {
+text-align: center;
+color: var(–muted);
+font-size: 13px;
+margin-bottom: 32px;
+line-height: 1.7;
+}
+
+/* PIN dots — 9 dots for 9-char password */
+.dots {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-bottom: 28px;
+flex-wrap: wrap;
+}
+
+.dot {
+width: 11px; height: 11px;
+border-radius: 50%;
+border: 2px solid rgba(201,168,76,0.3);
+background: transparent;
+transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dot.filled {
+background: var(–gold);
+border-color: var(–gold);
+box-shadow: 0 0 10px rgba(201,168,76,0.55);
+transform: scale(1.15);
+}
+
+.dot.error-dot {
+background: var(–error);
+border-color: var(–error);
+box-shadow: 0 0 10px rgba(224,90,90,0.5);
+}
+
+/* Input field */
+.input-wrap {
+position: relative;
+margin-bottom: 20px;
+}
+
+.pin-input {
+width: 100%;
+background: rgba(255,255,255,0.03);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 16px 52px 16px 20px;
+color: var(–text);
+font-family: ‘Tajawal’, sans-serif;
+font-size: 20px;
+font-weight: 700;
+letter-spacing: 4px;
+direction: ltr;
+text-align: center;
+outline: none;
+transition: border-color 0.2s, box-shadow 0.2s;
+caret-color: var(–gold);
+-webkit-appearance: none;
+}
+
+.pin-input::placeholder {
+letter-spacing: 1px;
+font-size: 14px;
+font-weight: 400;
+color: rgba(232,224,208,0.25);
+}
+
+.pin-input:focus {
+border-color: rgba(201,168,76,0.5);
+box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+}
+
+.pin-input.shake {
+animation: shake 0.4s ease;
+border-color: rgba(224,90,90,0.6);
+box-shadow: 0 0 0 3px rgba(224,90,90,0.08);
+}
+
+@keyframes shake {
+0%,100% { transform: translateX(0); }
+20%      { transform: translateX(-6px); }
+40%      { transform: translateX(6px); }
+60%      { transform: translateX(-4px); }
+80%      { transform: translateX(4px); }
+}
+
+/* Eye toggle */
+.eye-btn {
+position: absolute;
+left: 14px;
+top: 50%;
+transform: translateY(-50%);
+background: none;
+border: none;
+cursor: pointer;
+color: var(–muted);
+padding: 6px;
+display: flex;
+align-items: center;
+transition: color 0.2s;
+}
+.eye-btn:hover { color: var(–gold); }
+.eye-btn svg { width: 20px; height: 20px; }
+
+/* Submit button */
+.submit-btn {
+width: 100%;
+padding: 16px;
+border-radius: 14px;
+border: 1px solid rgba(201,168,76,0.4);
+background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+color: var(–gold-light);
+font-family: ‘Tajawal’, sans-serif;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s ease;
+letter-spacing: 0.5px;
+position: relative;
+overflow: hidden;
+}
+
+.submit-btn::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at center, rgba(201,168,76,0.2), transparent 70%);
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.submit-btn:hover {
+border-color: rgba(201,168,76,0.7);
+background: linear-gradient(135deg, rgba(201,168,76,0.22), rgba(201,168,76,0.08));
+transform: translateY(-1px);
+box-shadow: 0 8px 24px rgba(201,168,76,0.15);
+}
+.submit-btn:hover::before { opacity: 1; }
+.submit-btn:active { transform: scale(0.98); }
+
+/* Status */
+.status-msg {
+text-align: center;
+margin-top: 16px;
+font-size: 13px;
+color: var(–muted);
+min-height: 20px;
+transition: all 0.3s ease;
+}
+.status-msg.error-text   { color: var(–error); }
+.status-msg.success-text { color: var(–success); }
+
+/* Loading */
+.loading-overlay {
+position: fixed; inset: 0;
+background: var(–dark);
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+z-index: 100;
+opacity: 0; pointer-events: none;
+transition: opacity 0.4s ease;
+}
+.loading-overlay.active { opacity: 1; pointer-events: all; }
+
+.spinner {
+width: 48px; height: 48px;
+border: 2px solid rgba(201,168,76,0.15);
+border-top-color: var(–gold);
+border-radius: 50%;
+animation: spin 0.8s linear infinite;
+margin-bottom: 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: var(–muted); font-size: 14px; }
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+.card { padding: 36px 24px 32px; border-radius: 24px; }
+h1 { font-size: 17px; }
+.pin-input { font-size: 18px; letter-spacing: 3px; padding: 14px 48px 14px 16px; }
+.submit-btn { padding: 15px; font-size: 15px; }
+.dot { width: 10px; height: 10px; gap: 6px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card" id="lockCard">
+  <div class="icon-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+  </div>
+
+  <h1>Imtithal of Hajj</h1>
+  <p class="subtitle">أدخل كلمة المرور للوصول إلى التقرير</p>
+
+  <!-- PIN dots (9 chars) -->
+
+  <div class="dots" id="dots">
+    <div class="dot" id="dot0"></div>
+    <div class="dot" id="dot1"></div>
+    <div class="dot" id="dot2"></div>
+    <div class="dot" id="dot3"></div>
+    <div class="dot" id="dot4"></div>
+    <div class="dot" id="dot5"></div>
+    <div class="dot" id="dot6"></div>
+    <div class="dot" id="dot7"></div>
+    <div class="dot" id="dot8"></div>
+  </div>
+
+  <!-- Password input -->
+
+  <div class="input-wrap">
+    <input
+      class="pin-input"
+      id="pinInput"
+      type="password"
+      inputmode="text"
+      maxlength="9"
+      placeholder="● ● ● ● ● ● ● ● ●"
+      autocomplete="current-password"
+      spellcheck="false"
+    />
+    <button class="eye-btn" id="eyeBtn" onclick="toggleEye()" type="button" aria-label="إظهار/إخفاء">
+      <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+<button class="submit-btn" onclick="checkPin()">دخول ←</button>
+
+  <div class="status-msg" id="statusMsg"></div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">جارٍ تحميل التقرير…</div>
+</div>
+
+<script>
+  const CORRECT_PIN = '12345678@';
+  const REPORT_URL  = 'https://app.powerbi.com/view?r=eyJrIjoiNGZjMGYxODktZTMzNS00YjNmLWFlOTgtM2E0Y2UyYmJkOWViIiwidCI6IjNkZmI3Mjk1LTI5NDAtNDg2Yy04NmQ2LWRmN2NiNzVmZThkMyIsImMiOjl9';
+
+  const input = document.getElementById('pinInput');
+
+  // Update dots on input
+  input.addEventListener('input', () => {
+    const len = input.value.length;
+    for (let i = 0; i < 9; i++) {
+      const dot = document.getElementById('dot' + i);
+      dot.classList.toggle('filled', i < len);
+      dot.classList.remove('error-dot');
+    }
+    clearMsg();
+  });
+
+  // Submit on Enter
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') checkPin();
+  });
+
+  function checkPin() {
+    if (input.value === CORRECT_PIN) {
+      showSuccess();
+    } else {
+      showError();
+    }
+  }
+
+  function showSuccess() {
+    document.getElementById('statusMsg').textContent = '✓ كلمة مرور صحيحة، جارٍ الفتح…';
+    document.getElementById('statusMsg').className = 'status-msg success-text';
+    for (let i = 0; i < 9; i++) {
+      const dot = document.getElementById('dot' + i);
+      dot.classList.add('filled');
+    }
+    setTimeout(() => {
+      document.getElementById('loadingOverlay').classList.add('active');
+      setTimeout(() => { window.open(REPORT_URL, '_blank'); }, 400);
+    }, 500);
+  }
+
+  function showError() {
+    input.classList.add('shake');
+    for (let i = 0; i < 9; i++) {
+      document.getElementById('dot' + i).classList.add('error-dot');
+      document.getElementById('dot' + i).classList.remove('filled');
+    }
+    document.getElementById('statusMsg').textContent = 'كلمة المرور غير صحيحة، حاول مجدداً';
+    document.getElementById('statusMsg').className = 'status-msg error-text';
+    setTimeout(() => {
+      input.classList.remove('shake');
+      input.value = '';
+      for (let i = 0; i < 9; i++) {
+        document.getElementById('dot' + i).classList.remove('error-dot', 'filled');
+      }
+      clearMsg();
+      input.focus();
+    }, 900);
+  }
+
+  function clearMsg() {
+    document.getElementById('statusMsg').textContent = '';
+    document.getElementById('statusMsg').className = 'status-msg';
+  }
+
+  // Eye toggle
+  let shown = false;
+  function toggleEye() {
+    shown = !shown;
+    input.type = shown ? 'text' : 'password';
+    document.getElementById('eyeIcon').innerHTML = shown
+      ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+         <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+         <line x1="1" y1="1" x2="23" y2="23"/>`
+      : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+         <circle cx="12" cy="12" r="3"/>`;
+  }
+
+  // Auto-focus on load
+  window.addEventListener('load', () => { input.focus(); });
+</script>
+
+</body>
+</html>
